@@ -98,6 +98,15 @@
         }
     </script>
 <style>
+        html {
+            scroll-padding-top: 6rem;
+        }
+
+        :focus-visible {
+            outline: 3px solid #c3f400;
+            outline-offset: 4px;
+        }
+
         .noise-bg {
             position: fixed;
             top: 0;
@@ -216,6 +225,21 @@
             height: 100%;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         @media (max-width: 767px) {
             body {
                 overflow-x: hidden;
@@ -320,8 +344,8 @@
 <body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary">
 <div class="noise-bg"></div>
 <!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-sm border-b-2 border-primary flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 transition-transform duration-300" id="navbar">
-<a class="font-display-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter" href="#">SergyBob</a>
+<nav class="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b-2 border-primary flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4" id="navbar" aria-label="Navegación principal">
+<a class="font-display-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter" href="#hero" aria-label="SergyBob, inicio">SergyBob</a>
 <!-- Desktop Nav -->
 <div class="hidden md:flex gap-stack-md items-center">
 <a class="font-headline-md text-headline-md uppercase tracking-tighter text-on-surface-variant hover:text-primary transition-colors" href="#quien-soy">QUIÉN SOY</a>
@@ -331,32 +355,31 @@
 
 </div>
 <!-- Mobile Menu Button -->
-<button class="md:hidden text-primary p-2" id="mobile-menu-btn">
-<span class="material-symbols-outlined text-3xl">menu</span>
+<button class="md:hidden text-primary p-2" id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+<span class="material-symbols-outlined text-3xl" aria-hidden="true">menu</span>
 </button>
 </nav>
 <!-- Mobile Menu Overlay -->
-<div class="fixed inset-0 bg-background z-40 hidden flex-col items-center justify-center gap-stack-lg border-b-2 border-primary" id="mobile-menu">
+<nav class="fixed inset-0 bg-background z-40 hidden flex-col items-center justify-center gap-stack-lg border-b-2 border-primary" id="mobile-menu" aria-label="Navegación móvil">
 <a class="mobile-link font-display-lg-mobile text-display-lg-mobile uppercase tracking-tighter text-on-surface-variant hover:text-primary transition-colors" href="#quien-soy">QUIÉN SOY</a>
 <a class="mobile-link font-display-lg-mobile text-display-lg-mobile uppercase tracking-tighter text-on-surface-variant hover:text-primary transition-colors" href="#trabajos">TRABAJOS</a>
 <a class="mobile-link font-display-lg-mobile text-display-lg-mobile uppercase tracking-tighter text-on-surface-variant hover:text-primary transition-colors" href="#fotografia">FOTOGRAFÍA</a>
 <a class="mobile-link font-display-lg-mobile text-display-lg-mobile uppercase tracking-tighter text-on-surface-variant hover:text-primary transition-colors" href="#contacto">CONTACTO</a>
-<a class="mobile-link mt-stack-md font-label-mono text-label-mono border-2 border-primary px-8 py-4 hover:bg-primary hover:text-on-primary transition-all duration-300" href="#contacto">GET IN TOUCH</a>
-</div>
+</nav>
 <main class="flex-grow pt-[100px]">
 <!-- HERO -->
 <section class="min-h-[80vh] flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-stack-lg relative border-b border-surface-variant" id="hero">
 <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
 <div class="col-span-1 md:col-span-8 z-10">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary uppercase mb-stack-md leading-none break-words">Mi portafolio hijitas</h1>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary uppercase mb-stack-md leading-none break-words">Diseño, fotografía y cultura automotriz</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-stack-lg">
-                        En este espacio podrás encontrar mi trabajo y cómo quiero mostrarme al mundo con mi creatividad.
+                        Soy Sergio Quiroga. Explora una selección de proyectos visuales, fotografía y experimentación gráfica.
                     </p>
 <a class="inline-block bg-primary-container text-on-primary font-headline-md text-headline-md uppercase px-8 py-4 hover:bg-primary transition-colors active:scale-95 shadow-[4px_4px_0px_#ffffff] hover:shadow-[8px_8px_0px_#ffffff]" href="#trabajos">VER TRABAJOS</a>
 </div>
 <div class="col-span-1 md:col-span-4 relative mt-stack-lg md:mt-0">
 <div class="aspect-[3/4] w-full border border-surface-variant relative overflow-hidden group bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Portada principal del portafolio" src="./img/IMG_1.JPG.jpeg">
+<img class="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Retrato de Sergio para la portada del portafolio" alt="Retrato de Sergio para la portada del portafolio" src="./img/IMG_1.JPG.jpeg">
 <div class="absolute inset-0 border-2 border-transparent group-hover:border-primary-container transition-colors duration-300 pointer-events-none"></div>
 </div>
 </div>
@@ -369,7 +392,7 @@
 <div class="col-span-1 md:col-span-5 md:order-2">
 <h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-stack-md">QUIÉN SOY</h2>
 <div class="font-body-lg text-body-lg text-on-surface-variant space-y-4">
-<p class="">Me llamo Sergio, soy un diseñador multidisciplinar obsesionado con la tensión visual y la estética underground.Mi proyecto personal es @Cbba_Spotting donde combino la fotografía y los autos.</p>
+<p class="">Me llamo Sergio y soy un diseñador multidisciplinar obsesionado con la tensión visual y la estética underground. En mi proyecto personal, @Cbba_Spotting, combino la fotografía y los autos.</p>
 <p class="">Mi enfoque se basa en la tipografía pesada, el contraste extremo y la experimentación constante. Cada proyecto es una pieza de comunicación directa e implacable.</p>
 <div class="mt-stack-md">
 <span class="inline-block bg-surface-container-high text-on-surface font-label-mono text-label-mono px-3 py-1 mr-2 mb-2 border border-surface-variant">ILUSTRADOR</span>
@@ -380,7 +403,7 @@
 </div>
 <div class="col-span-1 md:col-span-7 md:order-1 mt-stack-lg md:mt-0">
 <div class="w-full h-[600px] border border-surface-variant relative overflow-hidden group mobile-portrait">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 gallery-image" data-alt="Imagen de quien soy" src="./img/IMG_2.jpg">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 gallery-image" data-alt="Sergio en un retrato urbano" alt="Sergio en un retrato urbano" loading="lazy" src="./img/IMG_2.jpg">
 </div>
 </div>
 </div>
@@ -391,9 +414,12 @@
 <div class="max-w-7xl mx-auto">
 <div class="flex justify-between items-end mb-stack-lg gap-4">
 <h2 class="font-headline-lg text-headline-lg text-primary uppercase">TRABAJOS</h2>
+<div class="flex flex-col items-end gap-2">
 <div class="flex items-center gap-3">
 <button class="slider-btn slider-prev" type="button" aria-label="Ver trabajos anteriores"><span class="material-symbols-outlined">chevron_left</span></button>
 <button class="slider-btn slider-next" type="button" aria-label="Ver más trabajos"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<span class="slider-status font-label-mono text-label-mono text-on-surface-variant" aria-live="polite" aria-atomic="true"></span>
 </div>
 </div>
 <div class="overflow-hidden">
@@ -412,7 +438,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-video w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 1" src="./img/imgt1.png">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Render automotriz para un proyecto de detailing" alt="Render automotriz para un proyecto de detailing" loading="lazy" src="./img/imgt1.png">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Render Detailing 2025</h3>
@@ -421,7 +447,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-[4/5] w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 2" src="./img/imgt2.jpg">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Cartel editorial de 2025" alt="Cartel editorial de 2025" loading="lazy" src="./img/imgt2.jpg">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Cartel 2025</h3>
@@ -430,7 +456,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-video w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 3" src="./img/imgt3.jpg">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Cartel Patillas pal finde" alt="Cartel Patillas pal finde" loading="lazy" src="./img/imgt3.jpg">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Patillas pal finde</h3>
@@ -439,7 +465,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-video w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 4" src="./img/imgt4.png">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Colección de stickers ilustrados" alt="Colección de stickers ilustrados" loading="lazy" src="./img/imgt4.png">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Stickers 2024</h3>
@@ -448,7 +474,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-[4/5] w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 5" src="./img/imgt5.png">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Cartel político de 2024" alt="Cartel político de 2024" loading="lazy" src="./img/imgt5.png">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Cartel 2024</h3>
@@ -457,7 +483,7 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </div>
 <div class="slider-item group border border-surface-variant bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer gallery-card">
 <div class="aspect-video w-full overflow-hidden border-b border-surface-variant bg-surface-container-low">
-<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Trabajo 6" src="./img/imgt6.png">
+<img class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 gallery-image" data-alt="Diseño de tablas de skate inspirado en bailes bolivianos" alt="Diseño de tablas de skate inspirado en bailes bolivianos" loading="lazy" src="./img/imgt6.png">
 </div>
 <div class="p-4">
 <h3 class="font-headline-md text-headline-md uppercase text-primary mb-1">Skateboarding 2024</h3>
@@ -473,30 +499,33 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 <div class="max-w-7xl mx-auto">
 <div class="flex justify-between items-end mb-stack-lg gap-4">
 <h2 class="font-headline-lg text-headline-lg text-primary uppercase">FOTOGRAFÍA</h2>
+<div class="flex flex-col items-end gap-2">
 <div class="flex items-center gap-3">
 <button class="slider-btn slider-prev-foto" type="button" aria-label="Ver fotografías anteriores"><span class="material-symbols-outlined">chevron_left</span></button>
 <button class="slider-btn slider-next-foto" type="button" aria-label="Ver más fotografías"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<span class="slider-status font-label-mono text-label-mono text-on-surface-variant" aria-live="polite" aria-atomic="true"></span>
 </div>
 </div>
 <div class="overflow-hidden">
 <div class="slider-track" data-slider="foto">
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 1" src="./img/IMGF1.JPG.jpeg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 1" alt="Fotografía automotriz 1" loading="lazy" src="./img/IMGF1.JPG.jpeg">
 </div>
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 2" src="./img/IMGF2.JPG.jpeg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 2" alt="Fotografía automotriz 2" loading="lazy" src="./img/IMGF2.JPG.jpeg">
 </div>
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 3" src="./img/IMGF3.JPG.jpeg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 3" alt="Fotografía automotriz 3" loading="lazy" src="./img/IMGF3.JPG.jpeg">
 </div>
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 4" src="./img/IMGF4.JPG.jpeg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 4" alt="Fotografía automotriz 4" loading="lazy" src="./img/IMGF4.JPG.jpeg">
 </div>
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 5" src="./img/IMGF5.jpg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 5" alt="Fotografía automotriz 5" loading="lazy" src="./img/IMGF5.jpg">
 </div>
 <div class="slider-item break-inside-avoid border border-surface-variant bg-surface-container-low">
-<img class="w-full object-cover gallery-image" data-alt="Fotografía 6" src="./img/IMGF6.jpg">
+<img class="w-full object-cover gallery-image" data-alt="Fotografía automotriz 6" alt="Fotografía automotriz 6" loading="lazy" src="./img/IMGF6.jpg">
 </div>
 </div>
 </div>
@@ -511,11 +540,19 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 <div class="space-y-4">
 <div class="flex items-center gap-4 text-on-surface hover:text-primary transition-colors border-b border-surface-variant pb-4">
 <span class="material-symbols-outlined text-3xl">mail</span>
-<a class="font-headline-md text-headline-md uppercase" href="mailto:sergio.quiroga.arnez@gmail.com">sergio.quiroga.arnez@gmail.com</a>
+<a class="font-headline-md text-headline-md uppercase min-w-0 break-all" href="mailto:sergio.quiroga.arnez@gmail.com">sergio.quiroga.arnez@gmail.com</a>
 </div>
 <div class="flex items-center gap-4 text-on-surface hover:text-primary transition-colors border-b border-surface-variant pb-4">
 <span class="material-symbols-outlined text-3xl">location_on</span>
 <span class="font-headline-md text-headline-md uppercase">Cochabamba, Bolivia</span>
+</div>
+</div>
+<div class="mt-stack-lg flex flex-col sm:flex-row items-center sm:items-start gap-4 border border-surface-variant bg-surface-container-lowest p-4">
+<img class="w-48 h-48 object-contain shrink-0" src="./img/qr-instagram-sergybob.png" alt="Código QR de Instagram para @sergy_bob" width="192" height="192" loading="lazy">
+<div class="text-center sm:text-left">
+<h3 class="font-headline-md text-headline-md text-primary uppercase mb-2">Instagram</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Escanea el código para visitar mi perfil.</p>
+<a class="font-label-mono text-label-mono text-primary-container underline" href="https://www.instagram.com/sergy_bob/" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de @sergy_bob en una nueva pestaña">@SERGY_BOB</a>
 </div>
 </div>
 </div>
@@ -525,16 +562,19 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 <div class="absolute -bottom-4 -left-4 w-12 h-12 border-b-2 border-l-2 border-primary"></div>
 <form class="space-y-6" id="contact-form" novalidate>
 <div>
-<input class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors" id="nombre" name="nombre" placeholder="NOMBRE" type="text" required>
+<label class="sr-only" for="nombre">Tu nombre</label>
+<input class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors" id="nombre" name="nombre" placeholder="NOMBRE" type="text" autocomplete="name" aria-describedby="form-message" required>
 </div>
 <div>
-<input class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors" id="email" name="email" placeholder="EMAIL" type="email" required>
+<label class="sr-only" for="email">Tu correo electrónico</label>
+<input class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors" id="email" name="email" placeholder="EMAIL" type="email" autocomplete="email" aria-describedby="form-message" required>
 </div>
 <div>
-<textarea class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors resize-none" id="mensaje" name="mensaje" placeholder="MENSAJE" rows="4" required></textarea>
+<label class="sr-only" for="mensaje">Tu mensaje</label>
+<textarea class="w-full bg-transparent border-0 border-b border-surface-variant focus:border-primary focus:ring-0 text-primary font-label-mono text-label-mono py-3 placeholder:text-on-surface-variant/50 transition-colors resize-none" id="mensaje" name="mensaje" placeholder="MENSAJE" rows="4" aria-describedby="form-message" required></textarea>
 </div>
-<p class="hidden text-sm text-error" id="form-message" aria-live="polite"></p>
-<button class="w-full bg-transparent text-primary border-2 border-primary font-headline-md text-headline-md uppercase py-4 hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95" type="submit">ENVIAR</button>
+<p class="hidden text-sm text-error" id="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
+<button class="w-full bg-transparent text-primary border-2 border-primary font-headline-md text-headline-md uppercase py-4 hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95" type="submit">ENVIAR POR WHATSAPP</button>
 </form>
 </div>
 </div>
@@ -542,53 +582,33 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 </main>
 <!-- Footer -->
 <footer class="w-full py-stack-lg bg-surface-container-lowest border-t border-surface-variant flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-stack-md">
-<div class="font-headline-md text-headline-md text-primary">SergyBob</div>
-<div class="flex gap-stack-sm text-center font-label-mono text-label-mono uppercase"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuATKxBLQvsicrIwguQJI7BwRebqcTar4EE8wc31TtGf_VPx3UHCMWKYczc1D2Rtcx9Ja2Mn54wQKdtRHv8wHQpo1kmdZ_Eml37ILcbCcwPW-XTAqLFsu7RhuOXLorXNb4RMQpdfHhVvAzdKSF4beuz46aUtQwIGyVGsT4R-dS2EU5-Qep4rxxrt8Cg1hHs43m1ZFq3gR-gjrQAa6r5uzp1cXJIn0iMjU16DDVs-UE5eU-GVvNf1V1O-" alt="QR Code" class="w-12 h-12 grayscale invert"></div>
+<div class="font-headline-md text-headline-md text-primary text-center md:text-left">Diseño y fotografía en movimiento</div>
 <div class="font-label-mono text-label-mono uppercase text-on-surface-variant">©2026 SergyBob ALL RIGHTS RESERVED</div>
 </footer>
 <script>
-        // Simple mobile menu toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         const icon = menuBtn.querySelector('.material-symbols-outlined');
 
-        function toggleMenu() {
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenu.classList.add('flex');
-                icon.textContent = 'close';
-                document.body.style.overflow = 'hidden';
-            } else {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('flex');
-                icon.textContent = 'menu';
-                document.body.style.overflow = '';
-            }
+        function setMenuOpen(isOpen) {
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            mobileMenu.classList.toggle('flex', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+            icon.textContent = isOpen ? 'close' : 'menu';
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+            if (isOpen) mobileLinks[0].focus();
         }
 
-        menuBtn.addEventListener('click', toggleMenu);
+        menuBtn.addEventListener('click', () => {
+            setMenuOpen(mobileMenu.classList.contains('hidden'));
+        });
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
-                toggleMenu();
+                setMenuOpen(false);
             });
-        });
-
-        // Hide navbar on scroll down, show on scroll up
-        let lastScrollTop = 0;
-        const navbar = document.getElementById('navbar');
-
-        window.addEventListener('scroll', () => {
-            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            if (scrollTop > lastScrollTop && scrollTop > 100) {
-                // Scroll down
-                navbar.style.transform = 'translateY(-100%)';
-            } else {
-                // Scroll up
-                navbar.style.transform = 'translateY(0)';
-            }
-            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
         });
 
         function initSlider({trackSelector, prevSelector, nextSelector}) {
@@ -598,6 +618,13 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
             if (!track || !prevBtn || !nextBtn) return;
 
             const items = Array.from(track.children);
+            const status = track.closest('section').querySelector('.slider-status');
+            if (!items.length) {
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                return;
+            }
+
             const getVisibleCount = () => {
                 if (window.innerWidth < 768) return 1;
                 if (window.innerWidth < 1024) return 2;
@@ -614,6 +641,12 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
                 track.style.transform = `translateX(-${index * itemWidth}px)`;
                 prevBtn.disabled = index === 0;
                 nextBtn.disabled = index >= maxIndex;
+                if (status) {
+                    const lastVisible = Math.min(index + visibleCount, items.length);
+                    status.textContent = visibleCount === 1
+                        ? `${index + 1} de ${items.length}`
+                        : `${index + 1} a ${lastVisible} de ${items.length}`;
+                }
             }
 
             prevBtn.addEventListener('click', () => {
@@ -646,31 +679,45 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 
         const contactForm = document.getElementById('contact-form');
         const formMessage = document.getElementById('form-message');
+        const contactFields = [
+            document.getElementById('nombre'),
+            document.getElementById('email'),
+            document.getElementById('mensaje')
+        ];
 
         contactForm.addEventListener('submit', (event) => {
             event.preventDefault();
 
-            const nombre = document.getElementById('nombre');
-            const email = document.getElementById('email');
-            const mensaje = document.getElementById('mensaje');
+            const invalidField = contactFields.find((field) => !field.value.trim() || !field.checkValidity());
+            contactFields.forEach((field) => {
+                if (!field.value.trim() || !field.checkValidity()) {
+                    field.setAttribute('aria-invalid', 'true');
+                } else {
+                    field.removeAttribute('aria-invalid');
+                }
+            });
 
-            const isValid = nombre.value.trim() && email.value.trim() && mensaje.value.trim() && email.checkValidity();
-
-            if (!isValid) {
-                formMessage.textContent = 'Completa todos los campos antes de enviar el mensaje.';
+            if (invalidField) {
+                formMessage.textContent = invalidField.type === 'email' && invalidField.value.trim()
+                    ? 'Escribe un correo electrónico válido.'
+                    : 'Completa este campo para continuar.';
                 formMessage.classList.remove('hidden');
                 formMessage.classList.add('text-error');
+                invalidField.focus();
                 return;
             }
 
-            formMessage.textContent = 'Mensaje enviado correctamente. Gracias por contactarme.';
-            formMessage.classList.remove('hidden', 'text-error');
-            formMessage.classList.add('text-primary');
-            contactForm.reset();
+            const [nombre, email, mensaje] = contactFields.map((field) => field.value.trim());
+            const body = `Mensaje desde el portafolio\nNombre: ${nombre}\nCorreo: ${email}\n\n${mensaje}`;
+            formMessage.classList.add('hidden');
+            window.location.assign(`https://wa.me/59162628578?text=${encodeURIComponent(body)}`);
         });
 
         const lightbox = document.createElement('div');
         lightbox.className = 'lightbox';
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
+        lightbox.setAttribute('aria-label', 'Vista ampliada de la imagen');
         lightbox.innerHTML = `
             <div class="lightbox-content">
                 <button class="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
@@ -681,24 +728,61 @@ Pagina web para la empresa overtime como proyecto final de la materia proyecto i
 
         const lightboxImg = lightbox.querySelector('img');
         const lightboxClose = lightbox.querySelector('.lightbox-close');
+        let lastFocusedImage = null;
 
         document.querySelectorAll('.gallery-image').forEach((img) => {
-            img.addEventListener('click', () => {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', `Ampliar imagen: ${img.alt || img.dataset.alt || 'imagen'}`);
+
+            function openLightbox() {
+                lastFocusedImage = img;
                 lightboxImg.src = img.src;
                 lightboxImg.alt = img.alt || img.dataset.alt || 'Imagen ampliada';
                 lightbox.classList.add('open');
                 document.body.style.overflow = 'hidden';
+                lightboxClose.focus();
+            }
+
+            img.addEventListener('click', openLightbox);
+            img.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLightbox();
+                }
             });
         });
 
         function closeLightbox() {
             lightbox.classList.remove('open');
             document.body.style.overflow = '';
+            if (lastFocusedImage) lastFocusedImage.focus();
         }
 
         lightboxClose.addEventListener('click', closeLightbox);
         lightbox.addEventListener('click', (event) => {
             if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (lightbox.classList.contains('open') && event.key === 'Tab') {
+                event.preventDefault();
+                lightboxClose.focus();
+            } else if (event.key === 'Escape' && lightbox.classList.contains('open')) {
+                closeLightbox();
+            } else if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                setMenuOpen(false);
+                menuBtn.focus();
+            } else if (!mobileMenu.classList.contains('hidden') && event.key === 'Tab') {
+                const firstLink = mobileLinks[0];
+                const lastLink = mobileLinks[mobileLinks.length - 1];
+                if (event.shiftKey && document.activeElement === firstLink) {
+                    event.preventDefault();
+                    lastLink.focus();
+                } else if (!event.shiftKey && document.activeElement === lastLink) {
+                    event.preventDefault();
+                    firstLink.focus();
+                }
+            }
         });
     </script>
 </body></html>
